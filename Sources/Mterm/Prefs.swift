@@ -7,7 +7,7 @@ final class Prefs {
     static let defaultName = "FiraCode-Retina"
     static let defaultSize: CGFloat = 17
     static let defaultOpacity: CGFloat = 0.8
-    static let defaultStartDir = "~/dc/CommerceMDS/dcstore"
+    static let defaultStartDir = "~"
 
     private let defaults = UserDefaults.standard
 

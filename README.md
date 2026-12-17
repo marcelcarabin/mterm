@@ -7,7 +7,7 @@ Mterm is a macOS terminal emulator written in Swift with AppKit. It uses [SwiftT
 - Multiple windows, each with tabs. Tab titles come from the title the program sets, or else the name of the foreground process.
 - A colored dot per tab shows its state: working (recent output), unseen output in a background tab, or idle.
 - Two themes, Dark and Xcode Light, and adjustable window opacity (20% to 100%).
-- Font family, style and size chosen in Settings. The default is Fira Code Retina at 17 pt, which must be installed separately; if it is missing, Mterm falls back to Fira Code Regular and then to the system monospaced font.
+- Font family, style and size chosen in Settings. The default is Fira Code Retina at 17 pt. Fira Code is not bundled and must be installed separately; if it is missing, Mterm falls back to Fira Code Regular and then to the system monospaced font.
 - Pasting or dropping files inserts their shell-escaped paths. This also covers files copied in Finder.
 - Programs cannot read or write the clipboard through escape sequences (OSC 52 and the Kitty clipboard protocol are refused). Copy and paste by the user work normally.
 - The cursor never blinks, to avoid constant redraws of the translucent window.
@@ -53,10 +53,14 @@ The tab bar also has a close button on each tab and a + button for a new tab. Th
 
 ## Settings and storage
 
-Settings are stored in the app's user defaults (`com.marcel.marcelterm`): font name and size, theme, opacity and the directory new tabs start in. There is no config file. New tabs open in the configured start directory, or in the home directory if that directory does not exist.
+Settings are stored in the app's user defaults (`com.marcel.marcelterm`): font name and size, theme, opacity and the directory new tabs start in. There is no config file. The start directory defaults to the home directory (`~`). New tabs open in the configured start directory, or in the home directory if that directory does not exist.
 
 ## Layout
 
 - `Sources/Mterm/` application code.
 - `tools/icon.swift` draws the app icon.
 - `build.sh` builds and installs the app.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
