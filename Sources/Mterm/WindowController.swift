@@ -76,6 +76,9 @@ final class WindowController: NSObject, NSWindowDelegate, LocalProcessTerminalVi
         // See-through window: the tab bar and host paint the translucent background themselves.
         window.isOpaque = false
         window.backgroundColor = .clear
+        // All colours here are sRGB. In a wide-gamut window, the default on a P3 display, macOS keeps the window's
+        // buffers at 8 bytes per pixel; in an sRGB one it needs 4, which halves the app's largest use of memory.
+        window.colorSpace = .sRGB
         host.wantsLayer = true
         host.layer?.backgroundColor = TabBarView.background.cgColor
         window.minSize = NSSize(width: 360, height: 200)
